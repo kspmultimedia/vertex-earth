@@ -1,0 +1,56 @@
+@import url(https://fonts.googleapis.com/css?family=Amatic+SC);
+
+/* html {margin: 100px 5%;} */
+
+/* html {background: linear-gradient(90deg, #B0DDF2, #DE7611);} */
+
+
+#playBtn {
+ color: white;
+ background-color: #F15526;
+ padding: 1%;
+ font-size: 2.5em;
+ letter-spacing: 3px;
+ border-radius: 3px;
+ border: 1px solid #F15526;
+ margin: 5% 30%;
+ font-family: 'Amatic SC', cursive, Helvetica, Arial, sans-serif;
+  /* use backup for browswers that don't recognize 1st font*/ 
+ font-weight: bold;
+ width: 250px;
+}
+
+#playpausebtn:focus {  /*remove grey outline after button is clicked */
+  outline:0; 
+} 
+
+
+#video_player_box {
+  width: 350px;
+  margin: 2% auto 2%;
+  max-width: 100%;
+  height: 290px;
+  position: fixed;
+      }
+
+#video_controls_bar {
+  background: transparent;
+  margin: 0px auto;
+  }
+
+#my_video {
+ border-radius: 15px;
+ border: 5px solid #F15526;
+ max-width: 100%;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 1440px) {
+
+  
+#video_player_box {
+width: 280px;
+height: 290px;
+margin: 0 auto;
+}
+  
+}

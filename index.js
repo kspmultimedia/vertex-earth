@@ -2,16 +2,27 @@ import * as THREE from "three";
 import { OrbitControls } from "jsm/controls/OrbitControls.js";
 import getStarfield from "./src/getStarfield.js";
 
+
+// Global rotation control
+let isRotating = true;
+
+// Expose to window so script.js can access it
+window.toggleRotation = function() {
+  isRotating = !isRotating;
+  return isRotating;
+};
+
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
-camera.position.set(0, 0, 3.5);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000); //Field of View (FOV) in degrees/innerWidth / innerHeight → Aspect ratio/0.1 → Near clipping plane (cannot be closer than 0.1)/Far clipping plane (anything farther than 1000)
+camera.position.set(0, 0, 3.5); //This moves the camera to the coordinate (x=0, y=0, z=3.5) in 3D space.
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(window.devicePixelRatio);
 document.body.appendChild(renderer.domElement);
 
 const orbitCtrl = new OrbitControls(camera, renderer.domElement);
-orbitCtrl.enableDamping = true;
+orbitCtrl.enableDamping = true; //enables (inertia), movement feel smoother and less “snappy”.
+//When true, the camera gradually eases into its new position/rotation instead of jumping instantly
 
 const textureLoader = new THREE.TextureLoader();
 const starSprite = textureLoader.load("./src/circle.png");
@@ -87,6 +98,48 @@ scene.add(hemiLight);
 const stars = getStarfield({ numStars:4500, sprite: starSprite });
 scene.add(stars);
 
+
+
+//experiment with add countries
+
+// check here for more datasets ...
+// https://github.com/martynafford/natural-earth-geojson
+// non-geojson datasets: https://www.naturalearthdata.com/downloads/
+
+/*
+fetch('./geojson/ne_110m_land.json')
+  .then(response => response.text())
+  .then(text => {
+    const data = JSON.parse(text);
+    const countries = drawThreeGeo({
+      json: data,
+      radius: 2,
+      materialOptions: {
+        color: 0x80FF80,
+      },
+    });
+    scene.add(countries);
+  });
+*/
+
+//Rotate Earth animation loop
+
+function animate() {
+  renderer.render(scene, camera);
+  
+  // Only rotate if isRotating is true
+  if (isRotating) {
+    globeGroup.rotation.y += 0.002;
+  }
+
+  requestAnimationFrame(animate);
+  orbitCtrl.update();
+}
+
+animate();
+
+/* ORIGINAL ANIMATION LOOP BELOW
+
 function animate() {
   renderer.render(scene, camera);
   globeGroup.rotation.y += 0.002;
@@ -94,7 +147,10 @@ function animate() {
   requestAnimationFrame(animate);
   orbitCtrl.update();
 };
+
 animate();
+
+*/
 
 window.addEventListener('resize', function () {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -102,4 +158,7 @@ window.addEventListener('resize', function () {
   renderer.setSize(window.innerWidth, window.innerHeight);
 }, false);
 
+
+
 // https://discourse.threejs.org/t/earth-point-vertex-elevation/62689
+
